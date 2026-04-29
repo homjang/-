@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>Homjang Shop</title>
+
+<style>
+body {
+    font-family: sans-serif;
+    background: #4b004f;
+    color: white;
+    margin: 0;
+}
+
+h1 {
+    text-align: center;
+    padding: 20px;
+}
+
+.products {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    padding: 20px;
+}
+
+.card {
+    background: white;
+    color: black;
+    border-radius: 10px;
+    padding: 10px;
+    text-align: center;
+}
+
+.card img {
+    width: 100%;
+}
+
+.price {
+    color: red;
+    font-size: 20px;
+}
+
+button {
+    background: #ff0066;
+    color: white;
+    border: none;
+    padding: 10px;
+    margin-top: 10px;
+    cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🌿 Homjang Herbal</h1>
+
+<div class="products">
+
+<div class="card">
+<img src="สบู่ถ่าน เหลว.png">
+<h3>สบู่ถ่านมังคุด</h3>
+<p>200 ml</p>
+<div class="price">220 บาท</div>
+<button onclick="buy('สบู่ถ่านมังคุด')">สั่งซื้อ</button>
+</div>
+
+<div class="card">
+<img src="ยาสีฟัน (ยอดนิยม) 1.jpg">
+<h3>ยาสีฟันสูตรยอดนิยม</h3>
+<p>90 g</p>
+<div class="price">75 บาท</div>
+<button onclick="buy('ยาสีฟันยอดนิยม')">สั่งซื้อ</button>
+</div>
+
+<div class="card">
+<img src="ยาสีฟัน (ดั้งเดิม) 1.jpg">
+<h3>ยาสีฟันสูตรดั้งเดิม</h3>
+<p>90 g</p>
+<div class="price">75 บาท</div>
+<button onclick="buy('ยาสีฟันดั้งเดิม')">สั่งซื้อ</button>
+</div>
+
+<div class="card">
+<img src="ยาหม่อง เขียว1.jpg">
+<h3>ยาหม่องสมุนไพร</h3>
+<p>สูตรเย็น</p>
+<div class="price">สอบถามราคา</div>
+<button onclick="buy('ยาหม่อง')">สั่งซื้อ</button>
+</div>
+
+</div>
+
+<script>
+function buy(product) {
+    let lineID = "@yourlineid"; // 🔥 ใส่ LINE คุณ
+    let message = "สนใจสั่งซื้อ: " + product;
+
+    let url = "https://line.me/R/oaMessage/" + lineID.replace("@","") + "/?text=" + encodeURIComponent(message);
+
+    window.open(url, "_blank");
+}
+</script>
+
+</body>
+</html>
